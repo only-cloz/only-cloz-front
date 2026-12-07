@@ -120,32 +120,62 @@ const sections = [
 export default function RGPD() {
   return (
     <div className="min-h-screen bg-[#F7F6F2]">
-      <section className="relative pt-32 pb-16 hero-gradient-vibrant grid-bg">
-        <div className="max-w-5xl mx-auto px-6 section-padding">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="badge mb-6">Protection des données</span>
-            <h1 className="font-heading font-bold text-4xl md:text-6xl text-[#111111] tracking-tight mb-5">Politique de confidentialité et RGPD</h1>
-            <a className="legal-link text-lg" href="https://www.onlycloz.com">www.onlycloz.com</a>
+      <section className="relative overflow-hidden pt-32 pb-16 hero-gradient-vibrant">
+        <div className="absolute inset-0 grid-bg opacity-70" />
+        <div className="absolute right-[-7rem] top-[-8rem] h-72 w-72 rounded-full bg-[#FFE957]/25 blur-3xl" />
+        <div className="relative max-w-6xl mx-auto px-6">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-4xl">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="badge">Protection des données</span>
+              <span className="h-px w-16 bg-[#087C5E]/25" />
+            </div>
+            <h1 className="font-heading text-4xl md:text-6xl font-bold text-[#111111] tracking-tight leading-[1.08] mb-5">Politique de confidentialité et RGPD</h1>
+            <p className="mb-5 max-w-2xl text-base leading-7 text-[#111111]/55 md:text-lg">Découvrez comment Only Cloz collecte, utilise, conserve et protège vos données personnelles.</p>
+            <a className="legal-link inline-flex items-center gap-2 text-lg" href="https://www.onlycloz.com">www.onlycloz.com</a>
           </motion.div>
         </div>
       </section>
 
-      <main className="pb-24">
-        <div className="max-w-5xl mx-auto px-6 section-padding">
-          <div className="space-y-5">
-            {sections.map(({ icon: Icon, title, content }, index) => (
-              <motion.section key={title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.45, delay: index * 0.025 }} className="card-glass p-6 md:p-8">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#FFE957]/35 border border-[#E0C700]/30">
-                    <Icon size={20} className="text-[#7A6D00]" />
+      <main className="pb-24 pt-10">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 rounded-2xl border border-[#111111]/8 bg-white p-5 shadow-[0_12px_40px_rgba(16,24,40,.05)]">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#087C5E]">Sommaire</p>
+                <nav className="max-h-[calc(100vh-10rem)] space-y-1 overflow-y-auto pr-1">
+                  {sections.map(({ title }, index) => (
+                    <a key={title} href={`#rgpd-${index + 1}`} className="block rounded-lg px-3 py-2 text-sm leading-5 text-[#111111]/55 transition hover:bg-[#FFE957]/20 hover:text-[#111111]">
+                      {title}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+
+            <div className="space-y-5">
+              {sections.map(({ icon: Icon, title, content }, index) => (
+                <motion.section
+                  id={`rgpd-${index + 1}`}
+                  key={title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.45, delay: index * 0.02 }}
+                  className="legal-section scroll-mt-28"
+                >
+                  <div className="legal-section-index">{String(index + 1).padStart(2, '0')}</div>
+                  <div className="flex min-w-0 items-start gap-4 md:gap-6">
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-[#087C5E] shadow-[0_8px_24px_rgba(8,124,94,.18)]">
+                      <Icon size={20} className="text-white" />
+                    </div>
+                    <div className="min-w-0 pt-1">
+                      <h2 className="font-heading font-bold text-xl md:text-2xl text-[#111111] mb-4">{title}</h2>
+                      <div className="legal-copy text-[#111111]/65 leading-7 space-y-3">{content}</div>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h2 className="font-heading font-bold text-xl md:text-2xl text-[#111111] mb-4">{title}</h2>
-                    <div className="legal-copy text-[#111111]/65 leading-relaxed space-y-3">{content}</div>
-                  </div>
-                </div>
-              </motion.section>
-            ))}
+                </motion.section>
+              ))}
+            </div>
           </div>
         </div>
       </main>
