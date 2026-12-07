@@ -187,14 +187,24 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-5">
               {t.footer.legal.map((l, i) => (
-                <span
-                  key={i}
-                  className="text-2xs cursor-pointer transition-colors duration-200 text-white/40"
-                  onMouseEnter={e => (e.currentTarget as HTMLSpanElement).style.color = 'rgba(255,255,255,0.75)'}
-                  onMouseLeave={e => (e.currentTarget as HTMLSpanElement).style.color = 'rgba(255,255,255,0.4)'}
-                >
-                  {l}
-                </span>
+                i === 0 ? (
+                  <Link
+                    key={i}
+                    to="/mentions-legales"
+                    className="text-2xs cursor-pointer transition-colors duration-200 text-white/40 hover:text-white/75"
+                  >
+                    {l}
+                  </Link>
+                ) : (
+                  <span
+                    key={i}
+                    className="text-2xs cursor-pointer transition-colors duration-200 text-white/40"
+                    onMouseEnter={e => (e.currentTarget as HTMLSpanElement).style.color = 'rgba(255,255,255,0.75)'}
+                    onMouseLeave={e => (e.currentTarget as HTMLSpanElement).style.color = 'rgba(255,255,255,0.4)'}
+                  >
+                    {l}
+                  </span>
+                )
               ))}
             </div>
           </div>

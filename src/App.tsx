@@ -36,6 +36,7 @@ import Avis from "./pages/Client/Avis";
 import Realisations from "./pages/Client/Realisations";
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./pages/HomePage";
+import MentionsLegales from "./pages/MentionsLegales";
 import { LanguageProvider } from "./i18n";
 
 const ComingSoon = () => (
@@ -74,6 +75,7 @@ function AppLayout() {
           <Route path="/secteur-activites/startups" element={<Startups />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
           <Route path="/client" element={<CasClientPage />} />
           <Route path="/client/avis" element={<Avis />} />
           <Route path="/client/Realisations" element={<Realisations />} />
@@ -110,6 +112,9 @@ function AppLayout() {
           <Route path="/Decouvrir/engagements" element={<EngagementsPage />} />
           <Route path="/Decouvrir/histoire" element={<HistoirePage />} />
           <Route path="/Decouvrir/recompenses" element={<RecompensesPage />} />
+
+          {/* Mentions légales */}
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
 
           {/* Fallback - 404 page */}
           <Route path="*" element={<HomePage />} />
