@@ -37,6 +37,8 @@ import Realisations from "./pages/Client/Realisations";
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./pages/HomePage";
 import MentionsLegales from "./pages/MentionsLegales";
+import RGPD from "./pages/RGPD";
+import CookieConsent from "./components/layout/CookieConsent";
 import { LanguageProvider } from "./i18n";
 
 const ComingSoon = () => (
@@ -115,6 +117,7 @@ function AppLayout() {
 
           {/* Mentions légales */}
           <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/rgpd" element={<RGPD />} />
 
           {/* Fallback - 404 page */}
           <Route path="*" element={<HomePage />} />
@@ -131,6 +134,7 @@ export default function App() {
       <Router>
         <ScrollToTop />
         <AppLayout />
+        <CookieConsent />
       </Router>
     </LanguageProvider>
   );

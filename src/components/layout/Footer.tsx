@@ -186,11 +186,26 @@ export default function Footer() {
               © {new Date().getFullYear()} Only<span style={{ color: '#FDE68A' }}>Cloz</span>. {t.footer.rights}
             </p>
             <div className="flex items-center gap-5">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('onlycloz-open-cookie-settings'))}
+                className="text-2xs cursor-pointer transition-colors duration-200 text-white/40 hover:text-white/75"
+              >
+                Gérer les cookies
+              </button>
               {t.footer.legal.map((l, i) => (
                 i === 0 ? (
                   <Link
                     key={i}
                     to="/mentions-legales"
+                    className="text-2xs cursor-pointer transition-colors duration-200 text-white/40 hover:text-white/75"
+                  >
+                    {l}
+                  </Link>
+                ) : i === 3 ? (
+                  <Link
+                    key={i}
+                    to="/rgpd"
                     className="text-2xs cursor-pointer transition-colors duration-200 text-white/40 hover:text-white/75"
                   >
                     {l}
