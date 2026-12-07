@@ -36,6 +36,9 @@ import Avis from "./pages/Client/Avis";
 import Realisations from "./pages/Client/Realisations";
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./pages/HomePage";
+import MentionsLegales from "./pages/MentionsLegales";
+import RGPD from "./pages/RGPD";
+import CookieConsent from "./components/layout/CookieConsent";
 import { LanguageProvider } from "./i18n";
 
 const ComingSoon = () => (
@@ -74,6 +77,7 @@ function AppLayout() {
           <Route path="/secteur-activites/startups" element={<Startups />} />
           <Route path="/a-propos" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
           <Route path="/client" element={<CasClientPage />} />
           <Route path="/client/avis" element={<Avis />} />
           <Route path="/client/Realisations" element={<Realisations />} />
@@ -111,6 +115,10 @@ function AppLayout() {
           <Route path="/Decouvrir/histoire" element={<HistoirePage />} />
           <Route path="/Decouvrir/recompenses" element={<RecompensesPage />} />
 
+          {/* Mentions légales */}
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/rgpd" element={<RGPD />} />
+
           {/* Fallback - 404 page */}
           <Route path="*" element={<HomePage />} />
         </Routes>
@@ -126,6 +134,7 @@ export default function App() {
       <Router>
         <ScrollToTop />
         <AppLayout />
+        <CookieConsent />
       </Router>
     </LanguageProvider>
   );
